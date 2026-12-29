@@ -1,1 +1,3 @@
 FROM m1k1o/neko:chromium
+ENV NEKO_SERVER_BIND=:8080
+EXPOSE 8080
