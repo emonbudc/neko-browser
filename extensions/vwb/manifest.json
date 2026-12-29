@@ -1,0 +1,62 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VWB Auto Fill",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://dwavwb.gov.bd/*",
+        "https://*.dwavwb.gov.bd/*",
+        "http://dwavwb.gov.bd/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "description": "dwavwb.gov.bd VWB ফর্মে গ্লাস overlay-তে ৩ ডিজিট রিলে কোডে অটোফিল + NID যাচাই, সবুজ সাবমিট বাটন; তালিকা থেকে এক ক্লিকে সব আবেদন কপি এক পেজ A4 PDF ডাউনলোড + ড্যাশবোর্ডে জমা।",
+  "host_permissions": [
+    "https://dwavwb.gov.bd/*",
+    "https://*.dwavwb.gov.bd/*",
+    "https://vwb.repdoc.xyz/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "VWB Auto Fill — Repdoc",
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "scripting",
+    "storage",
+    "tabs",
+    "debugger"
+  ],
+  "version": "1.9.2",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Nikosh.ttf"
+      ],
+      "matches": [
+        "https://dwavwb.gov.bd/*",
+        "https://*.dwavwb.gov.bd/*",
+        "http://dwavwb.gov.bd/*"
+      ]
+    }
+  ]
+}
